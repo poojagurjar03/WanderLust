@@ -94,6 +94,21 @@
     </div>
   </div>
 </div>
+
+<!-- Search Button Logic -->
+<% if (allListings.length === 0) { %>
+<div class="text-center my-5">
+  <h4>
+    No listings found
+    <%= typeof q !== "undefined" && q ? ` for "${q}"` : "" %>
+  </h4>
+  <p class="text-muted">
+    Try searching with a different destination, title, or country.
+  </p>
+  <a href="/listings" class="btn explore-btn mt-2">Explore All Listings</a>
+</div>
+<% } else { %>
+
 <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
   <% for(let listing of allListings) { %>
   <a href="/listings/<%= listing._id %>" class="listing-link">
@@ -116,6 +131,7 @@
       </div>
     </div>
   </a>
+  <% } %>
   <% } %>
 </div>
 

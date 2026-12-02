@@ -130,3 +130,10 @@ body {
   height: 400px;
   width: 80vh;
 }
+
+/* Listing not found Search Page*/
+.explore-btn {
+  background-color: #fe424d !important;
+  border: none !important;
+  color: #ebebeb !important;
+}
