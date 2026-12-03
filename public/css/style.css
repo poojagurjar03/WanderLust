@@ -11,8 +11,25 @@ body {
 
 /* Navbar */
 .navbar {
-  height: 5rem;
+  min-height: 5rem;
   background-color: white;
+}
+
+/* 2. Style the dropdown menu on small screens (< 768px for navbar-expand-md) */
+@media (max-width: 767.98px) {
+  .navbar-collapse {
+    background-color: #ffffff;
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid #ebebeb;
+  }
+
+  .navbar-collapse .nav-link {
+    padding: 0.5rem 0;
+  }
+
+  .navbar-collapse form {
+    margin: 0.75rem 0;
+  }
 }
 
 .fa-compass {
@@ -55,7 +72,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: space-evenly;
+  align-items: center;
 }
 
 /* Cards */
@@ -128,7 +145,7 @@ body {
 /* Map */
 #map {
   height: 400px;
-  width: 80vh;
+  max-width: 100%;
 }
 
 /* Listing not found Search Page*/
@@ -136,4 +153,82 @@ body {
   background-color: #fe424d !important;
   border: none !important;
   color: #ebebeb !important;
+}
+
+/* Filters Page */
+#filters {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none; /* Hides scrollbar in Firefox */
+  -ms-overflow-style: none; /* Hides scrollbar in IE/Edge */
+}
+
+/* Hides scrollbar in Chrome, Safari, and Opera */
+#filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter {
+  text-align: center;
+  margin-right: 2rem;
+  margin-top: 2rem;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.filter:hover {
+  opacity: 1;
+  cursor: pointer;
+}
+
+.filter p {
+  font-size: 0.8rem;
+}
+
+.tax-info {
+  display: none;
+}
+
+.tax-toggle {
+  border: 1px solid black;
+  border-radius: 1rem;
+  height: 3.25rem;
+  padding: 1rem;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.filter-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Search Button */
+.search-btn {
+  background-color: #fe424d;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  border-radius: 25px;
+  padding: 0 1rem 0 1rem;
+}
+
+.search-btn:hover {
+  background-color: #fe424d;
+  color: #fff;
+}
+
+.search-btn i {
+  display: inline;
+  margin-right: 0.5rem;
+}
+
+.search-inp {
+  border-radius: 25px;
+  padding: 0.5rem 2rem;
 }
