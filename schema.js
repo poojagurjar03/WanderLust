@@ -32,3 +32,13 @@ module.exports.reviewSchema = Joi.object({
     comment: Joi.string().required(),
   }).required(),
 });
+
+module.exports.bookingSchema = Joi.object({
+  booking: Joi.object({
+    checkIn: Joi.date().required(),
+    checkOut: Joi.date().greater(Joi.ref("checkIn")).required().messages({
+      "date.greater": "Check-out date must be after check-in date.",
+    }),
+    guestCount: Joi.number().integer().min(1).required(),
+  }).required(),
+});

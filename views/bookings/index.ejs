@@ -1,0 +1,165 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4 mb-5">
+  <div class="col-10 offset-1">
+    <h2 class="mb-4">My Bookings</h2>
+
+    <!-- Guest Bookings (Your Trips) -->
+    <h4 class="mb-3">Your Trips</h4>
+    <% if (guestBookings.length === 0) { %>
+    <div class="alert alert-light border mb-5">
+      You haven't booked any stays yet.
+      <a href="/listings" class="fw-semibold text-decoration-none">
+        Explore listings
+      </a>
+    </div>
+    <% } else { %>
+    <div class="row row-cols-1 row-cols-md-2 g-4 mb-5">
+      <% for (let booking of guestBookings) { %>
+      <div class="col">
+        <div class="card p-3 h-100 shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="card-title mb-0">
+                <% if (booking.listing) { %>
+                <a
+                  href="/listings/<%= booking.listing._id %>"
+                  class="text-dark text-decoration-none"
+                >
+                  <%= booking.listing.title %>
+                </a>
+                <% } else { %>
+                <span class="text-muted">Listing unavailable</span>
+                <% } %>
+              </h5>
+              <% if (booking.status === "confirmed") { %>
+              <span class="badge bg-success">Confirmed</span>
+              <% } else { %>
+              <span class="badge bg-secondary">Cancelled</span>
+              <% } %>
+            </div>
+
+            <% if (booking.listing) { %>
+            <p class="text-muted small mb-2">
+              <%= booking.listing.location %>
+              ,
+              <%= booking.listing.country %>
+            </p>
+            <% } %>
+
+            <p class="card-text small mb-1">
+              <strong>Check-in:</strong>
+              <%= booking.checkIn.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) %>
+            </p>
+            <p class="card-text small mb-1">
+              <strong>Check-out:</strong>
+              <%= booking.checkOut.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) %>
+            </p>
+            <p class="card-text small mb-1">
+              <strong>Guests:</strong>
+              <%= booking.guestCount %>
+            </p>
+            <p class="card-text fw-bold mt-2 mb-3">
+              Total: &#8377;
+              <%= booking.totalPrice.toLocaleString("en-IN") %>
+              <span class="text-muted fw-normal small">(incl. GST)</span>
+            </p>
+
+            <% if (booking.status === "confirmed") { %>
+            <form
+              method="POST"
+              action="/bookings/<%= booking._id %>/cancel?_method=PATCH"
+              class="mt-auto"
+              onsubmit="
+                return confirm('Are you sure you want to cancel this booking?');
+              "
+            >
+              <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                Cancel Booking
+              </button>
+            </form>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <% } %>
+    </div>
+    <% } %>
+
+    <!-- Host Bookings (Reservations on Your Listings) -->
+    <% if (hostBookings.length > 0) { %>
+    <hr class="my-4" />
+    <h4 class="mb-3">Reservations on Your Listings</h4>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      <% for (let booking of hostBookings) { %>
+      <div class="col">
+        <div
+          class="card h-100 shadow-sm border-start p-3 border-4 <%= booking.status === 'confirmed' ? 'border-success' : 'border-secondary' %>"
+        >
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="card-title mb-0">
+                <% if (booking.listing) { %>
+                <a
+                  href="/listings/<%= booking.listing._id %>"
+                  class="text-dark text-decoration-none"
+                >
+                  <%= booking.listing.title %>
+                </a>
+                <% } else { %>
+                <span class="text-muted">Listing unavailable</span>
+                <% } %>
+              </h5>
+              <% if (booking.status === "confirmed") { %>
+              <span class="badge bg-success">Confirmed</span>
+              <% } else { %>
+              <span class="badge bg-secondary">Cancelled</span>
+              <% } %>
+            </div>
+
+            <p class="text-muted small mb-2">
+              Booked by:
+              <strong>
+                @
+                <%= booking.guest ? booking.guest.username : "Guest" %>
+              </strong>
+            </p>
+
+            <p class="card-text small mb-1">
+              <strong>Check-in:</strong>
+              <%= booking.checkIn.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) %>
+            </p>
+            <p class="card-text small mb-1">
+              <strong>Check-out:</strong>
+              <%= booking.checkOut.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) %>
+            </p>
+            <p class="card-text small mb-1">
+              <strong>Guests:</strong>
+              <%= booking.guestCount %>
+            </p>
+            <p class="card-text fw-bold mt-2 mb-3">
+              Total: &#8377;
+              <%= booking.totalPrice.toLocaleString("en-IN") %>
+              <span class="text-muted fw-normal small">(incl. GST)</span>
+            </p>
+
+            <% if (booking.status === "confirmed") { %>
+            <form
+              method="POST"
+              action="/bookings/<%= booking._id %>/cancel?_method=PATCH"
+              class="mt-auto"
+              onsubmit="return confirm('Cancel this guest reservation?');"
+            >
+              <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                Cancel Reservation
+              </button>
+            </form>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <% } %>
+    </div>
+    <% } %>
+  </div>
+</div>

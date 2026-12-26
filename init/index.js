@@ -5,7 +5,8 @@ const Listing = require("../models/listing.js");
 const mbxGeocoding = require("@mapbox/mapbox-sdk/services/geocoding");
 const geocodingClient = mbxGeocoding({ accessToken: process.env.MAP_TOKEN });
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+// const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+const dbUrl = process.env.ATLASDB_URL;
 
 main()
   .then(() => {
@@ -16,11 +17,11 @@ main()
   });
 
 async function main() {
-  await mongoose.connect(MONGO_URL);
+  await mongoose.connect(dbUrl);
 }
 
 const initDB = async () => {
-  await Listing.deleteMany({});
+  // await Listing.deleteMany({});
 
   initData.data = await Promise.all(
     initData.data.map(async (obj) => {
@@ -33,7 +34,8 @@ const initDB = async () => {
 
       return {
         ...obj,
-        owner: "6b0825ac73dda005dac942b3", // keep your existing owner ID from index.js
+        category: obj.category || "Trending",
+        owner: "6b0825ac73dda005dac942b3",
         geometry: response.body.features[0]?.geometry || {
           type: "Point",
           coordinates: [77.209, 28.6139],

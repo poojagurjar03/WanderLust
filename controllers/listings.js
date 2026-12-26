@@ -1,7 +1,8 @@
-const Listing = require("../models/listing");
+const Listing = require("../models/listing.js");
 const mbxGeocoding = require("@mapbox/mapbox-sdk/services/geocoding");
 const mapToken = process.env.MAP_TOKEN;
 const geocodingClient = mbxGeocoding({ accessToken: mapToken });
+const Booking = require("../models/booking.js");
 
 module.exports.index = async (req, res) => {
   let { q, category } = req.query;
@@ -30,6 +31,7 @@ module.exports.renderNewForm = (req, res) => {
 
 module.exports.showListing = async (req, res) => {
   let { id } = req.params;
+
   const listing = await Listing.findById(id)
     .populate({
       path: "reviews",
@@ -38,12 +40,18 @@ module.exports.showListing = async (req, res) => {
       },
     })
     .populate("owner");
+
   if (!listing) {
     req.flash("error", "Listing you requested for does not exist!");
     return res.redirect("/listings");
   }
-  console.log(listing);
-  res.render("listings/show.ejs", { listing });
+
+  const bookings = await Booking.find({
+    listing: id,
+    status: "confirmed",
+  }).select("checkIn checkOut");
+
+  res.render("listings/show.ejs", { listing, bookings });
 };
 
 module.exports.createListing = async (req, res, next) => {
@@ -64,7 +72,7 @@ module.exports.createListing = async (req, res, next) => {
   newListing.geometry = response.body.features[0].geometry;
 
   let savedListing = await newListing.save();
-  console.log(savedListing);
+
   req.flash("success", "New Listing Created!");
   res.redirect("/listings");
 };
@@ -100,7 +108,6 @@ module.exports.updateListing = async (req, res) => {
 module.exports.destroyListing = async (req, res) => {
   let { id } = req.params;
   let deletedListing = await Listing.findByIdAndDelete(id);
-  console.log(deletedListing);
   req.flash("success", "Listing Deleted!");
   res.redirect("/listings");
 };
