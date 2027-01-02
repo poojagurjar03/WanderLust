@@ -19,6 +19,8 @@
 **WanderLust** is an end-to-end Airbnb-inspired web application where travelers can discover stays by category or destination, inspect interactive maps and guest reviews, and book properties with real-time **date-overlap conflict prevention** and automatic **18% GST pricing**. Hosts can publish, edit, and manage their listings and track incoming reservations from a unified dashboard.
 
 > **Live Application:** [https://wanderlust-7xjh.onrender.com/listings](https://wanderlust-7xjh.onrender.com/listings)
+>
+> *Note: Hosted on Render's free tier — the first request after inactivity may take ~45 seconds to wake up.*
 
 ---
 
@@ -101,8 +103,8 @@ WanderLust/
 1. **Clone the repository**
 
    ```bash
-   git clone [https://github.com/poojagurjar03/wanderlust.git](https://github.com/poojagurjar03/wanderlust.git)
-   cd wanderlust
+   git clone https://github.com/poojagurjar03/WanderLust.git
+   cd WanderLust
    ```
 
 2. **Install dependencies**
