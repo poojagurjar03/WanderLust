@@ -24,6 +24,14 @@
 
 ---
 
+## 📸 Screenshots
+
+| Listings Grid & Category Filters | Reviews & Interactive Mapbox Map |
+| :---: | :---: |
+| ![WanderLust Listings Grid](docs/screenshots/listings.png) | ![WanderLust Reviews and Map](docs/screenshots/reviews-map.png) |
+
+---
+
 ## ✨ Key Features
 
 ### 1. Booking & Date-Overlap Conflict Prevention
